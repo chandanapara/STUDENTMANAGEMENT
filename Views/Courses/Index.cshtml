@@ -1,0 +1,397 @@
+﻿@model IEnumerable<SMS_MVCNEW.Models.Course>
+
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+    body {
+        font-family: 'Roboto',sans-serif;
+        background: linear-gradient(135deg,#667eea,#764ba2);
+    }
+
+    /* Container */
+
+    .container {
+        width: 90%;
+        margin: 40px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    /* Title */
+
+    h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    /* Button */
+
+    .create-btn {
+        background: linear-gradient(45deg,#00c6ff,#0072ff);
+        color: white;
+        padding: 10px 18px;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 500;
+    }
+
+        .create-btn:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+    /* Table */
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    thead {
+        background: #2c3e50;
+        color: white;
+    }
+
+    th, td {
+        padding: 12px;
+        border-bottom: 1px solid #eee;
+    }
+
+    tbody tr:hover {
+        background: #f5f7ff;
+    }
+
+    /* Buttons */
+
+    .action-links a {
+        text-decoration: none;
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-size: 14px;
+        margin-right: 5px;
+        color: white;
+    }
+
+    .edit-btn {
+        background: #f39c12;
+    }
+
+    .details-btn {
+        background: #3498db;
+    }
+
+    .delete-btn {
+        background: #e74c3c;
+    }
+
+</style>
+
+
+<div class="container">
+
+    <h1>📚 Course Management</h1>
+
+    <p>
+        <a asp-action="Create" class="create-btn">➕ Add New Course</a>
+    </p>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Course Name</th>
+                <th>Duration</th>
+                <th>Fee</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>@item.CourseName</td>
+                    <td>@item.Duration</td>
+                    <td>@item.Fee</td>
+
+                    <td class="action-links">
+
+                        <a asp-action="Edit" asp-route-id="@item.CourseId" class="edit-btn">Edit</a>
+
+                        <a asp-action="Details" asp-route-id="@item.CourseId" class="details-btn">Details</a>
+
+                        <a asp-action="Delete" asp-route-id="@item.CourseId" class="delete-btn">Delete</a>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
+    
+        
+
+    
+            
+
+       
+
+@*
+   @model IEnumerable<SMS_MVCNEW.Models.Course>
+
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Course List</title>
+
+    <!-- Roboto Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Card Container */
+
+        .container {
+            width: 90%;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Title */
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        /* Create Button */
+
+        .create-btn {
+            background: linear-gradient(45deg,#00c6ff,#0072ff);
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+            .create-btn:hover {
+                transform: scale(1.05);
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            }
+
+        /* Table */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        /* Header */
+
+        thead {
+            background: #2c3e50;
+            color: white;
+        }
+
+        th {
+            padding: 14px;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        /* Table Rows */
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tbody tr {
+            transition: 0.3s;
+        }
+
+            tbody tr:hover {
+                background: #f5f7ff;
+                transform: scale(1.01);
+            }
+
+        /* Action Buttons */
+
+        .action-links a {
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-right: 5px;
+            color: white;
+        }
+
+        /* Edit */
+
+        .edit-btn {
+            background: #f39c12;
+        }
+
+            .edit-btn:hover {
+                background: #d68910;
+            }
+
+        /* Details */
+
+        .details-btn {
+            background: #3498db;
+        }
+
+            .details-btn:hover {
+                background: #2e86c1;
+            }
+
+        /* Delete */
+
+        .delete-btn {
+            background: #e74c3c;
+        }
+
+            .delete-btn:hover {
+                background: #c0392b;
+            }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>📚 Course Management</h1>
+
+        <p>
+            <a asp-action="Create" class="create-btn">➕ Add New Course</a>
+        </p>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.CourseName)</th>
+                    <th>@Html.DisplayNameFor(model => model.Duration)</th>
+                    <th>@Html.DisplayNameFor(model => model.Fee)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>@item.CourseName</td>
+                        <td>@item.Duration</td>
+                        <td>@item.Fee</td>
+
+                        <td class="action-links">
+
+                            <a asp-action="Edit" asp-route-id="@item.CourseId" class="edit-btn">Edit</a>
+
+                            <a asp-action="Details" asp-route-id="@item.CourseId" class="details-btn">Details</a>
+
+                            <a asp-action="Delete" asp-route-id="@item.CourseId" class="delete-btn">Delete</a>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+</html>   *@
+
+
+
+@*  @model IEnumerable<SMS_MVCNEW.Models.Course>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.CourseName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Duration)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Fee)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.CourseName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Duration)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Fee)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.CourseId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.CourseId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.CourseId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>   *@
